@@ -169,7 +169,7 @@ type fakeProvider struct {
 	tools    []mcptool.Tool
 }
 
-func (p fakeProvider) Platform() string       { return p.platform }
+func (p fakeProvider) Platform() string      { return p.platform }
 func (p fakeProvider) Tools() []mcptool.Tool { return p.tools }
 
 func TestSortedTools(t *testing.T) {
