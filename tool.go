@@ -92,13 +92,14 @@ type ClientFactory interface {
 //   - C is the concrete client type the handler expects (e.g. *linkedin.Client).
 //     Invoke type-asserts the opaque client argument to C and returns
 //     [ErrWrongClientType] on mismatch.
+//
 //   - I is the input struct type. Use json and jsonschema tags to document
 //     fields and constrain the schema:
 //
-//	type SearchPeopleInput struct {
-//	    Query string `json:"query" jsonschema:"description=keywords or name,required"`
-//	    Limit int    `json:"limit,omitempty" jsonschema:"minimum=1,maximum=50,default=10"`
-//	}
+//     type SearchPeopleInput struct {
+//     Query string `json:"query" jsonschema:"description=keywords or name,required"`
+//     Limit int    `json:"limit,omitempty" jsonschema:"minimum=1,maximum=50,default=10"`
+//     }
 //
 // The wrapsMethod argument should be the bare method name on C, e.g.
 // "SearchPeople". Pass an empty string for tools that don't wrap a single
