@@ -16,7 +16,7 @@ func TestValidateToolName(t *testing.T) {
 			t.Errorf("ValidateToolName(%q) returned %v", n, err)
 		}
 	}
-	bad := []string{"", "Search", "linkedin", "linkedin-search", "linkedinSearch", "_leading", "trailing_", "9start"}
+	bad := []string{"", "Search", "linkedin", "linkedin-search", "linkedinSearchPeople", "_leading", "trailing_", "9start"}
 	for _, n := range bad {
 		if err := mcptool.ValidateToolName(n); err == nil {
 			t.Errorf("ValidateToolName(%q) should have errored", n)
